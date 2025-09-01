@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Topsy Jewellery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* General Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8f8f8; /* A slightly softer white */
+      color: #333;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      overflow-x: hidden; /* Prevent horizontal scroll from animations */
+    }
+
+    /* Utility Classes */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05); /* Subtle shadow for depth */
+      animation: fadeInDown 1s ease-in-out;
+    }
+
+    .logo img {
+      width: 180px;
+      height: auto;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #111;
+      font-weight: bold;
+      letter-spacing: 1px;
+      transition: color 0.3s ease, transform 0.3s ease;
+      position: relative;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: #DAA520;
+      left: 0;
+      bottom: -5px;
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #DAA520;
+      transform: translateY(-2px);
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Section (Renamed Intro to Hero for better semantics) */
+    .hero {
+      position: relative; /* For the background rectangle */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 100px 20px;
+      gap: 60px;
+      background: linear-gradient(135deg, #fff, #fdf6e3);
+      overflow: hidden; /* Hide overflowing animations */
+    }
+
+    .hero-bg-rect {
+      position: absolute;
+      width: 450px; /* Slightly larger than image */
+      height: 480px; /* Slightly larger than image */
+      background-color: #e0e0e0; /* Grey color */
+      left: 50%;
+      top: 50%;
+      transform: translate(-65%, -50%) rotate(-5deg); /* Position behind image, rotate slightly */
+      z-index: 1; /* Behind the image */
+      border-radius: 20px;
+      opacity: 0.8;
+      animation: expandRect 1.5s ease-out forwards;
+    }
+
+    .hero-image {
+      position: relative; /* To stack image above rect */
+      z-index: 2;
+    }
+
+    .hero-image img {
+      max-width: 350px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15); /* Stronger shadow for luxury */
+      animation: float 3s ease-in-out infinite, fadeIn 1.5s ease-in-out;
+      transform: scale(1.02); /* Slightly larger */
+    }
+
+    .hero-text {
+      max-width: 500px;
+      animation: slideInRight 1.5s ease forwards;
+      text-align: left;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-text h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.8rem; /* Larger, more impactful */
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #111;
+      line-height: 1.1;
+      position: relative;
+      animation: textGlow 2s infinite alternate; /* Subtle text glow */
+    }
+
+    .hero-text p {
+      margin-bottom: 35px;
+      color: #555;
+      font-size: 1.3rem; /* Larger font for readability */
+      line-height: 1.7;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 32px; /* Larger button */
+      border-radius: 35px; /* More rounded */
+      border: 2px solid #DAA520;
+      color: #DAA520;
+      text-decoration: none;
+      font-weight: bold;
+      letter-spacing: 1px;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: #DAA520;
+      transition: all 0.4s ease;
+      z-index: -1;
+    }
+
+    .btn:hover::before {
+      left: 0;
+    }
+
+    .btn:hover {
+      color: #fff;
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 20px rgba(218, 165, 32, 0.4); /* Gold shadow */
+    }
+
+    /* Floating Diamonds Animation */
+    .diamond-animation {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none; /* Allows clicks on content below */
+      overflow: hidden;
+    }
+
+    .diamond {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: #DAA520; /* Gold color */
+      transform: rotate(45deg); /* Diamond shape */
+      opacity: 0;
+      animation: floatDiamond 10s infinite ease-in-out;
+    }
+
+    .diamond:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+    .diamond:nth-child(2) { top: 30%; left: 20%; animation-delay: 2s; width: 15px; height: 15px; }
+    .diamond:nth-child(3) { top: 60%; left: 10%; animation-delay: 4s; width: 25px; height: 25px; background-color: #ccc; }
+    .diamond:nth-child(4) { top: 20%; left: 80%; animation-delay: 6s; }
+    .diamond:nth-child(5) { top: 70%; left: 90%; animation-delay: 8s; width: 18px; height: 18px; background-color: #eee; }
+
+    /* About Founder */
+    .about-founder { /* Renamed work-section for clarity */
+      position: relative;
+      background: #fdfdfd; /* Lighter background */
+      padding: 100px 20px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .about-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 50px;
+      justify-content: center;
+      align-items: center;
+      max-width: 1100px;
+      margin: auto;
+      position: relative;
+      z-index: 2; /* Ensure content is above animations */
+    }
+
+    .about-bg-rect {
+      position: absolute;
+      width: 380px;
+      height: 420px;
+      background-color: #e0e0e0;
+      right: 50%; /* Position behind image on right side */
+      top: 50%;
+      transform: translate(65%, -50%) rotate(3deg); /* Slightly rotate */
+      z-index: 1;
+      border-radius: 20px;
+      opacity: 0.8;
+      animation: expandRect 1.5s ease-out forwards;
+    }
+
+    .about-image {
+      position: relative;
+      z-index: 2;
+    }
+
+    .about-image img {
+      width: 320px;
+      border-radius: 10px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+      animation: float 3s ease-in-out infinite, fadeIn 1.5s ease-in-out;
+      transform: scale(1.02);
+    }
+
+    .about-text {
+      max-width: 600px;
+      animation: slideInLeft 1.5s ease forwards;
+      text-align: left;
+    }
+
+    .about-text h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem; /* Larger heading */
+      margin-bottom: 25px;
+      color: #111;
+      position: relative;
+    }
+
+    .about-text p {
+      font-size: 1.2rem;
+      color: #444;
+      line-height: 1.8;
+    }
+
+    /* Catalog Section */
+    .catalog {
+      position: relative;
+      padding: 100px 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #fefefe, #f7f7f7);
+      overflow: hidden;
+    }
+
+    .catalog-bg-rect {
+      position: absolute;
+      width: 90%; 
+      height: 70%;
+      background-color: #e0e0e0;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-2deg);
+      z-index: 1;
+      border-radius: 25px;
+      opacity: 0.7;
+      animation: expandRect 1.5s ease-out forwards;
+    }
+
+    .catalog h2 {
+      font-size: 3.5rem; /* Larger, more dominant */
+      margin-bottom: 60px;
+      font-family: 'Cormorant Garamond', serif;
+      position: relative;
+      color: #111;
+      z-index: 2;
+    }
+
+    .catalog h2::after {
+      content: '';
+      display: block;
+      width: 100px; /* Wider line */
+      height: 4px; /* Thicker line */
+      background: #DAA520;
+      margin: 15px auto 0;
+    }
+
+    .catalog-items {
+      display: flex;
+      justify-content: center;
+      gap: 40px; 
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+    }
+
+    .catalog-item {
+      background: #fff;
+      border-radius: 20px; /* More rounded */
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1); /* Stronger shadow */
+      padding: 30px; /* More padding */
+      text-align: center;
+      width: 300px; /* Slightly wider cards */
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      animation: fadeInUp 1.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .catalog-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(218, 165, 32, 0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .catalog-item:hover::before {
+      opacity: 1;
+    }
+
+    .catalog-item img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .catalog-item h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .catalog-item p {
+      font-size: 1.1rem;
+      color: #666;
+    }
+
+    .catalog-item:hover {
+      transform: translateY(-15px) scale(1.03); 
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+
+    .download-btn {
+      margin-top: 70px; /* More space */
+      padding: 16px 32px;
+      border-radius: 35px;
+      background: #DAA520;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      letter-spacing: 1px;
+      transition: all 0.4s ease;
+      box-shadow: 0 5px 15px rgba(218, 165, 32, 0.3);
+      position: relative;
+      z-index: 2;
+    }
+
+    .download-btn:hover {
+      background: #b8860b;
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 10px 25px rgba(218, 165, 32, 0.5);
+    }
+
+    /* Contact Section */
+    .contact-section {
+      background: #fdfdfd;
+      padding: 100px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      margin-bottom: 25px;
+      position: relative;
+      color: #111;
+    }
+
+    .contact-section h2::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: #DAA520;
+      margin: 15px auto 0;
+    }
+
+    .contact-section p {
+      font-size: 1.3rem;
+      color: #555;
+      margin-top: 15px;
+      line-height: 1.8;
+    }
+
+    footer {
+      margin-top: 60px;
+      padding: 30px;
+      font-size: 1rem;
+      color: #777;
+      border-top: 1px solid #eee;
+      background-color: #f0f0f0;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(80px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-80px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1.02); }
+      50% { transform: translateY(-15px) scale(1.03); }
+    }
+
+    @keyframes floatDiamond {
+      0% { transform: translate(0, 0) rotate(45deg); opacity: 0; }
+      20% { opacity: 0.5; }
+      100% { transform: translate(var(--dx), var(--dy)) rotate(45deg); opacity: 0; }
+    }
+
+    /* Define custom properties for diamond movement */
+    .diamond:nth-child(1) { --dx: 150px; --dy: -200px; animation-duration: 7s; }
+    .diamond:nth-child(2) { --dx: -100px; --dy: 250px; animation-duration: 9s; }
+    .diamond:nth-child(3) { --dx: 200px; --dy: 100px; animation-duration: 11s; }
+    .diamond:nth-child(4) { --dx: -180px; --dy: -150px; animation-duration: 12s; }
+    .diamond:nth-child(5) { --dx: 120px; --dy: 180px; animation-duration: 14s; }
+
+    @keyframes expandRect {
+      from { transform: scale(0.8) translate(-65%, -50%) rotate(-5deg); opacity: 0; }
+      to { transform: scale(1) translate(-65%, -50%) rotate(-5deg); opacity: 0.8; }
+    }
+
+    @keyframes textGlow {
+      0% { text-shadow: 0 0 5px rgba(218, 165, 32, 0.3); }
+      50% { text-shadow: 0 0 15px rgba(218, 165, 32, 0.7); }
+      100% { text-shadow: 0 0 5px rgba(218, 165, 32, 0.3); }
+    }
+
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .navbar {
+        padding: 20px 30px;
+      }
+      .hero, .about-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero-text, .about-text {
+        text-align: center;
+      }
+      .hero-image img, .about-image img {
+        max-width: 300px;
+      }
+      .hero-text h2 {
+        font-size: 3rem;
+      }
+      .about-text h2, .catalog h2, .contact-section h2 {
+        font-size: 2.5rem;
+      }
+      .hero-bg-rect {
+        width: 380px;
+        height: 400px;
+        transform: translate(-50%, -50%) rotate(-5deg); /* Center for mobile */
+      }
+      .about-bg-rect {
+        width: 350px;
+        height: 380px;
+        transform: translate(-50%, -50%) rotate(3deg); /* Center for mobile */
+      }
+      .catalog-bg-rect {
+        width: 95%;
+        height: 80%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        display: none; /* Hide nav for small screens, consider a hamburger menu */
+      }
+      .navbar {
+        justify-content: center;
+      }
+      .hero-text h2 {
+        font-size: 2.8rem;
+      }
+      .hero-text p, .about-text p, .contact-section p {
+        font-size: 1.1rem;
+      }
+      .catalog-item {
+        width: 90%; /* Full width for smaller screens */
+      }
+      .diamond {
+        display: none; /* Hide complex animations on smaller devices for performance */
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <img src="images/LogoPic.png" alt="Topsy Jewellery Logo">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Founder</a></li>
+        <li><a href="#catalog">Catalog</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="diamond-animation">
+      <div class="diamond"></div>
+      <div class="diamond"></div>
+      <div class="diamond"></div>
+      <div class="diamond"></div>
+      <div class="diamond"></div>
+    </div>
+    <div class="hero-bg-rect"></div> <div class="hero-image">
+      <img src="images/GradPic.png" alt="Andile">
+    </div>
+    <div class="hero-text">
+      <h2>Hi! I'm Andile</h2>
+      <p>Founder of Topsy Jewellery, a South African brand known for bespoke, handcrafted pieces blending Durban’s Art Deco geometry with modern design.</p>
+      <a href="#catalog" class="btn">View Work</a>
+    </div>
+  </section>
+
+  <section class="about-founder" id="about">
+    <div class="about-container">
+      <div class="about-bg-rect"></div> <div class="about-image">
+        <img src="images/FactoryPic.png" alt="Person at work">
+      </div>
+      <div class="about-text">
+        <h2>About Founder</h2>
+        <p>Andile Hlongwane's journey began at Durban University of Technology, where she earned her diploma in 2021 and later joined the DUT Entrepreneurship Desk. She gained further business training through a certificate from Munster Technological University and incubation at DUT’s Centre for Social Entrepreneurship. In 2024, she joined the Ekurhuleni Jewellery Project, a transformative experience shaping the future of Topsy Jewellery.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog" id="catalog">
+    <div class="catalog-bg-rect"></div> <h2>Catalog</h2>
+    <div class="catalog-items">
+      <div class="catalog-item">
+        <img src="images/Earings.png" alt="Earrings">
+        <h3>Earrings</h3>
+        <p>Elegant handcrafted earrings.</p>
+      </div>
+      <div class="catalog-item">
+        <img src="images/CompN.png" alt="Necklace">
+        <h3>Necklace</h3>
+        <p>Beautifully designed necklaces.</p>
+      </div>
+      <div class="catalog-item">
+        <img src="images/CompB.png" alt="Bracelet">
+        <h3>Bracelet</h3>
+        <p>Delicate and modern bracelets.</p>
+      </div>
+    </div>
+    <a href="files/topsy-jewelery-catalog.pdf" download class="download-btn">Download Catalogue</a>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <h2>Contacts</h2>
+    <p>Contact us to discuss custom designs or inquire about our collection.</p>
+    <p>Email: topsyhlongwane1@gmail.com | Phone: +27 72 064 6977</p>
+    <footer>
+      <p>&copy; 2025 All rights reserved by Topsy Jewellery</p>
+    </footer>
+  </section>
+</body>
+</html>
